@@ -61,7 +61,7 @@ Pair it with a pixel-agents office:
 
 ```sh
 npx pixel-agents        # start the office (writes the server registry entry)
-ferry-pixel --channel ~/channels/team-A
+ferry-pixel --channel X:/ferry/comms/<project>-ferryman   # beastly; grouchly: /mnt/nvme-storage/repos/ferry/comms/<project>-ferryman
 ```
 
 The office must either track your channel directory as a workspace folder or
