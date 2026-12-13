@@ -85,8 +85,11 @@ describe('discoverServers', () => {
 
   it('falls back to the legacy single-server file when the glob dir is empty', async () => {
     await withTempDir(async emptyDir => {
+      // os.homedir() reads HOME on POSIX but USERPROFILE on Windows
       const savedHome = process.env.HOME
+      const savedProfile = process.env.USERPROFILE
       process.env.HOME = emptyDir
+      process.env.USERPROFILE = emptyDir
       try {
         await mkdir(join(emptyDir, '.pixel-agents', 'servers'), { recursive: true })
         const legacyPort = (servers[0]!.address() as AddressInfo).port
@@ -98,7 +101,10 @@ describe('discoverServers', () => {
         expect(found).toHaveLength(1)
         expect(found[0]!.port).toBe(legacyPort)
       } finally {
-        if (savedHome !== undefined) process.env.HOME = savedHome
+        if (savedHome === undefined) delete process.env.HOME
+        else process.env.HOME = savedHome
+        if (savedProfile === undefined) delete process.env.USERPROFILE
+        else process.env.USERPROFILE = savedProfile
       }
     })
   })
