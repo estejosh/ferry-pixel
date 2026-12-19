@@ -19,7 +19,7 @@ export interface WatchHandle {
 
 export const DEBOUNCE_MS = 250
 
-const NAME_FIELDS = ['agent', 'agentName', 'agent_name', 'assignee', 'owner', 'name'] as const
+const NAME_FIELDS = ['agent', 'agentName', 'agent_name', 'assignee', 'assigned_to', 'owner', 'name'] as const
 
 export function sanitizeKey(input: string): string {
   const cleaned = input.replace(/[^A-Za-z0-9._-]+/g, '-').replace(/^[-.]+|[-.]+$/g, '')
@@ -34,6 +34,7 @@ export function classifyChannelPath(relPath: string): { kind: ChannelEventKind; 
   if (!taskId) return null
   const file = parts[ti + 2]
   const lower = file.toLowerCase()
+  if (lower.startsWith('~syncthing~') || lower.endsWith('.tmp') || lower.includes('.sync-conflict-')) return null
   if (/^order\.json$/i.test(file)) return { kind: 'order', taskId }
   if (lower.includes('claim')) return { kind: 'claim', taskId }
   if (lower.includes('result')) return { kind: 'result', taskId }

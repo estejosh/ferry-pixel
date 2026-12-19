@@ -26,7 +26,7 @@ describe('Ferryman file names today', () => {
     ]) expect(at(f), f).toBeNull()
   })
 
-  it.fails('ignores Syncthing temp and conflict copies', () => {
+  it('ignores Syncthing temp and conflict copies', () => {
     expect(at('~syncthing~review.001.json.tmp')).toBeNull()
     expect(at('claim.alpha.sync-conflict-20261201-000000-FIXTURE.json')).toBeNull()
   })
@@ -42,7 +42,7 @@ describe('Ferryman field shapes today', () => {
       .toMatchObject({ verdict: 'rejected' })
   })
 
-  it.fails('reads order assignee from assigned_to and title from payload.task', () => {
+  it('reads order assignee from assigned_to and title from payload.task', () => {
     const order = { id: 't-fixture1', assigned_to: 'alpha', issued_by: 'bravo', payload: { task: 'Paint the fence' } }
     expect(parseChannelEvent('order', 't-fixture1', order))
       .toMatchObject({ agent: 'alpha', title: 'Paint the fence' })

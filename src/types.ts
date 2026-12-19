@@ -99,7 +99,7 @@ export type OfficeAction =
 
 // ---- tolerant parsing -----------------------------------------------------
 
-const AGENT_FIELDS = ['agent', 'agentName', 'agent_name', 'assignee', 'owner'] as const
+const AGENT_FIELDS = ['agent', 'agentName', 'agent_name', 'assignee', 'assigned_to', 'owner'] as const
 const MACHINE_FIELDS = ['machine', 'host', 'hostname', 'node'] as const
 const TITLE_FIELDS = ['title', 'task', 'summary', 'description'] as const
 const VERDICT_FIELDS = ['verdict', 'decision', 'status', 'outcome'] as const
@@ -166,7 +166,10 @@ export function parseChannelEvent(
         taskId: id,
         agent: agentOf(data),
         machine: machineOf(data),
-        title: pickString(data, TITLE_FIELDS),
+        title: pickString(data, TITLE_FIELDS) ??
+          (data.payload && typeof data.payload === 'object'
+            ? pickString(data.payload as Record<string, unknown>, TITLE_FIELDS)
+            : undefined),
       }
     case 'claim': {
       const agent = agentOf(data) ?? sanitizeToken(taskId, 'task')
